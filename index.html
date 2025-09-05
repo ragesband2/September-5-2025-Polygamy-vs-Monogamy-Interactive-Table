@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Relationship Table</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .clickable {
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-container {
+            display: none;
+            margin-top: 10px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .text-content {
+            transition: all 2s ease;
+        }
+        
+        .color-transition {
+            animation: colorChange 2s infinite alternate;
+        }
+        
+        @keyframes colorChange {
+            0% { background-color: #ff6b6b; }
+            25% { background-color: #4ecdc4; }
+            50% { background-color: #45b7d8; }
+            75% { background-color: #96ceb4; }
+            100% { background-color: #ffeaa7; }
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 2px 8px;
+            background-color: #e74c3c;
+            color: white;
+            border-radius: 12px;
+            font-size: 12px;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .filter-effect {
+            filter: hue-rotate(0deg) saturate(100%);
+            transition: filter 2s ease;
+        }
+        
+        .filter-active {
+            filter: hue-rotate(90deg) saturate(150%) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Polygamy vs Monogamy Interactive Table</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Konsepto</th>
+                    <th>Ibig Sabihin</th>
+                    <th>Mga Halimbawa</th>
+                    <th>Epekto sa Relasyon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="clickable" data-text="Monogamy" data-image="https://picsum.photos/seed/monogamy/300/200.jpg">
+                        <span>Monogamy</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Isang tao lamang ang partner sa buong buhay." data-image="https://picsum.photos/seed/partner/300/200.jpg">
+                        <span>Isang tao lamang ang partner sa buong buhay.</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Angeline at ako noong highschool" data-image="https://picsum.photos/seed/highschool/300/200.jpg">
+                        <span>Angeline at ako noong highschool</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Naging mahirap mag-move on pagkatapos ng break-up" data-image="https://picsum.photos/seed/breakup/300/200.jpg">
+                        <span>Naging mahirap mag-move on pagkatapos ng break-up</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-text="Bigamy" data-image="https://picsum.photos/seed/bigamy/300/200.jpg">
+                        <span>Bigamy</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Dalawang legal na kasal sa parehong oras" data-image="https://picsum.photos/seed/legal/300/200.jpg">
+                        <span>Dalawang legal na kasal sa parehong oras</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Pangalawang rebound relationship" data-image="https://picsum.photos/seed/rebound/300/200.jpg">
+                        <span>Pangalawang rebound relationship</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Mga problema sa legal at emosyonal" data-image="https://picsum.photos/seed/problems/300/200.jpg">
+                        <span>Mga problema sa legal at emosyonal</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-text="Polygamy" data-image="https://picsum.photos/seed/polygamy/300/200.jpg">
+                        <span>Polygamy</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Maraming partners sa legal na kasal" data-image="https://picsum.photos/seed/multiple/300/200.jpg">
+                        <span>Maraming partners sa legal na kasal</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="King Henry VIII at Joseph Rizal" data-image="https://picsum.photos/seed/historical/300/200.jpg">
+                        <span>King Henry VIII at Joseph Rizal</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Loyalty sa lahat ng partners" data-image="https://picsum.photos/seed/loyalty/300/200.jpg">
+                        <span>Loyalty sa lahat ng partners</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-text="Polyamory" data-image="https://picsum.photos/seed/polyamory/300/200.jpg">
+                        <span>Polyamory</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Maraming romantic relationships sa parehong oras" data-image="https://picsum.photos/seed/romantic/300/200.jpg">
+                        <span>Maraming romantic relationships sa parehong oras</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Open relationship na may boundary" data-image="https://picsum.photos/seed/open/300/200.jpg">
+                        <span>Open relationship na may boundary</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Healthy kung may clear communication" data-image="https://picsum.photos/seed/communication/300/200.jpg">
+                        <span>Healthy kung may clear communication</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-text="Move On" data-image="https://picsum.photos/seed/moveon/300/200.jpg">
+                        <span>Move On</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Pag-iwas sa nakaraang relasyon" data-image="https://picsum.photos/seed/past/300/200.jpg">
+                        <span>Pag-iwas sa nakaraang relasyon</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="No Contact Rule" data-image="https://picsum.photos/seed/nocontact/300/200.jpg">
+                        <span>No Contact Rule</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                    <td class="clickable" data-text="Kaligtasan sa emosyonal na pinsala" data-image="https://picsum.photos/seed/healing/300/200.jpg">
+                        <span>Kaligtasan sa emosyonal na pinsala</span>
+                        <span class="voice-indicator">Voice</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+        let voices = [];
+
+        // Load voices
+        function loadVoices() {
+            voices = synth.getVoices();
+        }
+
+        // Wait for voices to be loaded
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = loadVoices;
+        }
+
+        // Function to speak text
+        function speak(text) {
+            if (synth.speaking) {
+                console.log('Speech already in progress');
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Find Filipino voice if available
+            const filipinoVoice = voices.find(voice => 
+                voice.lang.includes('fil') || voice.name.toLowerCase().includes('filipino')
+            );
+            
+            if (filipinoVoice) {
+                utterance.voice = filipinoVoice;
+            } else {
+                // Fallback to first available voice
+                utterance.voice = voices[0];
+            }
+            
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            utterance.onend = () => {
+                console.log('Speech finished');
+            };
+            
+            utterance.onerror = (event) => {
+                console.error('Speech error:', event.error);
+            };
+
+            synth.speak(utterance);
+        }
+
+        // Add click handlers to all clickable elements
+        document.querySelectorAll('.clickable').forEach(element => {
+            element.addEventListener('click', function() {
+                const textToSpeak = this.getAttribute('data-text');
+                const imageUrl = this.getAttribute('data-image');
+                
+                // Show image
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'image-container';
+                imgContainer.innerHTML = `<img src="${imageUrl}" alt="Related Image" style="max-width: 100%; height: auto;">`;
+                
+                // Remove existing image container if any
+                const existingImg = this.querySelector('.image-container');
+                if (existingImg) {
+                    existingImg.remove();
+                }
+                
+                this.appendChild(imgContainer);
+                
+                // Apply text effects
+                const textElement = this.querySelector('span:not(.voice-indicator)');
+                if (textElement) {
+                    textElement.classList.add('text-content', 'color-transition');
+                    
+                    setTimeout(() => {
+                        textElement.classList.add('filter-effect');
+                        
+                        setTimeout(() => {
+                            textElement.classList.add('filter-active');
+                        }, 500);
+                    }, 1000);
+                }
+                
+                // Speak text
+                speak(textToSpeak);
+                
+                // Reset effects after some time
+                setTimeout(() => {
+                    if (textElement) {
+                        textElement.classList.remove('color-transition', 'filter-active');
+                    }
+                }, 8000);
+            });
+        });
+
+        // Initial voice loading
+        loadVoices();
+    </script>
+</body>
+</html>
